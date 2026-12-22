@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dominic Barmet</title>
+<meta name="description" content="Dominic Barmet, sound engineer. Audio tools, apps and games, including the convolution reverb ToniVerb and the puzzle game Drop & Merge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1e24;--soft:#252932;--ink:#eceae4;--dim:#a3a7b0;--accent:#e2a83e;--line:#343944}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(20px,5vw)}
+header.wrap{padding-top:clamp(56px,10vw,120px);padding-bottom:clamp(40px,6vw,72px)}
+h1{font:700 clamp(44px,8vw,88px)/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 20px;color:var(--accent)}
+.intro{font-size:clamp(19px,2.2vw,23px);line-height:1.45;max-width:640px;margin:0 0 28px;color:var(--ink)}
+.intro span{color:var(--dim)}
+.links{display:flex;flex-wrap:wrap;gap:10px 24px;font-weight:500}
+.links a{text-decoration:none}
+.links a:hover{text-decoration:underline}
+h2{font:700 clamp(26px,3vw,32px)/1.1 Inter,system-ui,sans-serif;margin:0 0 24px}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px}
+.proj{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--soft);color:inherit;text-decoration:none;border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.proj[hidden],.proj.off{display:none}
+.txt .date{display:block;font-size:14px;color:var(--dim);margin:0 0 4px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.filters button{font:500 15px/1 Inter,system-ui,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:9px 16px;cursor:pointer}
+.filters button:hover{border-color:var(--accent)}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.filters button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.art.vid{position:relative;background:#000}
+.art.vid img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:68px;height:48px;border-radius:14px;background:#000a;transition:background .2s}
+.play::after{content:"";position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff}
+.art.vid:hover .play{background:var(--accent)}
+.proj:hover{transform:translateY(-3px);border-color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.proj{transition:none}.proj:hover{transform:none}}
+.art{aspect-ratio:16/9;overflow:hidden;display:grid;place-items:center}
+.art.tv{background:#1b1e24}
+.art.tv img{width:100%;height:100%;object-fit:cover;object-position:top}
+.art.dm{background:linear-gradient(135deg,#3d4fd6,#8a3fd1)}
+.art.dm img{width:36%;border-radius:22%;box-shadow:0 20px 50px #0006}
+.art.mc{background:radial-gradient(circle at 50% 120%,#3a3220,#1b1e24 70%)}
+.art.mc span{font:700 clamp(40px,6vw,64px)/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:var(--accent);border:2px solid var(--accent);border-radius:22%;padding:.35em .4em}
+.soon{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--bg);background:var(--accent);border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.preview .more{color:var(--dim)}
+.txt{padding:20px 22px 22px}
+.txt h3{font:700 22px/1.2 Inter,system-ui,sans-serif;margin:0 0 4px}
+.txt p{margin:0 0 12px;color:var(--dim)}
+.txt .role{margin:0 0 6px;color:var(--accent);font-weight:600;font-size:15px}
+.tag{display:inline-block;font-size:14px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--ink);margin:0 6px 6px 0}
+.more{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0 22px 22px;font-size:15px}
+section{padding-bottom:clamp(56px,8vw,96px)}
+.wrap.contact{border-top:1px solid var(--line);padding-top:clamp(40px,6vw,64px)}
+.contact p{max-width:560px;margin:0 0 8px}
+.mail{font:700 clamp(20px,3vw,28px)/1.2 Inter,system-ui,sans-serif;word-break:break-word}
+footer{padding:28px 0 40px;color:var(--dim);font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <h1>Dominic Barmet</h1>
+  <p class="intro">Sound engineer, building audio tools, apps and games.</p>
+  <div class="links">
+    <a href="#work">Projects</a>
+    <a href="#contact">Contact</a>
+    <a href="https://github.com/dominicbarmet">GitHub</a>
+  </div>
+</header>
+
+<section id="work" class="wrap">
+  <h2>Projects</h2>
+  <div class="filters" role="group" aria-label="Filter projects by type">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="audio" aria-pressed="false">Audio software</button>
+    <button type="button" data-filter="apps" aria-pressed="false">Apps &amp; games</button>
+    <button type="button" data-filter="recording" aria-pressed="false">Recordings</button>
+    <button type="button" data-filter="lighting" aria-pressed="false">Lighting</button>
+  </div>
+  <div class="work">
+    <article data-type="apps" class="proj preview">
+      <div class="art mc"><span>MC</span></div>
+      <div class="txt">
+        <h3>MissionControl <span class="soon">Coming soon</span></h3>
+        <p>More details soon.</p>
+        <span class="tag">MC: Remote</span><span class="tag">MC: Remote+</span>
+      </div>
+      <div class="more">In development</div>
+    </article>
+    <article data-type="audio" class="proj">
+      <a class="art tv" href="toniverb/" aria-label="ToniVerb"><img src="toniverb/img/ui_room2.jpg" alt="ToniVerb plugin window" width="1760" height="1200"></a>
+      <div class="txt">
+        <time class="date" datetime="2026-12">December 2026</time>
+        <h3>ToniVerb</h3>
+        <p>Convolution reverb built from impulse responses measured in six rooms, with three distances, three microphone setups and a turnable source.</p>
+        <span class="tag">Audio plugin</span><span class="tag">macOS · AU · VST3</span>
+      </div>
+      <div class="more"><a href="toniverb/">Learn more</a><a href="toniverb/#download">Download</a></div>
+    </article>
+    <article data-type="lighting" class="proj">
+      <a class="art vid" href="https://www.youtube.com/watch?v=DQOh_qAhaC4" aria-label="Watch SRF Bounce #CYPHER26 – Der Livestream on YouTube"><img src="img/yt_DQOh_qAhaC4.jpg" alt="Still from SRF Bounce #CYPHER26 – Der Livestream" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+      <div class="txt">
+        <time class="date" datetime="2026-04">April 2026</time>
+        <h3>SRF Bounce Cypher 2026</h3>
+        <p class="role">Lighting operator</p>
+        <p>Livestream of the SRF Bounce #CYPHER26.</p>
+        <span class="tag">Lighting</span><span class="tag">Livestream</span><span class="tag">SRF</span>
+      </div>
+      <div class="more"><a href="https://www.youtube.com/watch?v=DQOh_qAhaC4">Watch on YouTube</a></div>
+    </article>
+    <article data-type="lighting" class="proj">
+      <a class="art vid" href="https://www.youtube.com/watch?v=2kpIcEBNLzE" aria-label="Watch SRF Bounce #CYPHER25 – Der Livestream on YouTube"><img src="img/yt_2kpIcEBNLzE.jpg" alt="Still from SRF Bounce #CYPHER25 – Der Livestream" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+      <div class="txt">
+        <time class="date" datetime="2025-04">April 2025</time>
+        <h3>SRF Bounce Cypher 2025</h3>
+        <p class="role">Lighting operator</p>
+        <p>Livestream of the SRF Bounce #CYPHER25.</p>
+        <span class="tag">Lighting</span><span class="tag">Livestream</span><span class="tag">SRF</span>
+      </div>
+      <div class="more"><a href="https://www.youtube.com/watch?v=2kpIcEBNLzE">Watch on YouTube</a></div>
+    </article>
+    <article data-type="recording" class="proj">
+      <a class="art vid" href="https://www.youtube.com/watch?v=TPqbvQVgaqo" aria-label="Watch SAVRI – Sundrops (Live Studio Session) on YouTube"><img src="img/savri_sundrops.jpg" alt="Still from SAVRI – Sundrops (Live Studio Session)" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+      <div class="txt">
+        <time class="date" datetime="2024-03">March 2024</time>
+        <h3>SAVRI – Sundrops</h3>
+        <p class="role">Camera Operator, Color Grading</p>
+        <p>Live studio session with SAVRI.</p>
+        <span class="tag">Recording</span><span class="tag">Video</span>
+      </div>
+      <div class="more"><a href="https://www.youtube.com/watch?v=TPqbvQVgaqo">Watch on YouTube</a></div>
+    </article>
+    <article data-type="recording" class="proj">
+      <a class="art vid" href="https://www.youtube.com/watch?v=LC0JBIsrwH8" aria-label="Watch Readings on Des Prés (fragment 03) on YouTube"><img src="img/yt_LC0JBIsrwH8.jpg" alt="Still from Readings on Des Prés (fragment 03)" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+      <div class="txt">
+        <time class="date" datetime="2023-02">February 2023</time>
+        <h3>Joan Jordi Oliver – Readings on Des Prés</h3>
+        <p class="role">Video Production</p>
+        <p>Fragment 03.</p>
+        <span class="tag">Recording</span><span class="tag">Video</span>
+      </div>
+      <div class="more"><a href="https://www.youtube.com/watch?v=LC0JBIsrwH8">Watch on YouTube</a></div>
+    </article>
+    <article data-type="recording" class="proj">
+      <a class="art vid" href="https://www.youtube.com/watch?v=b0Q1xkTdsPY" aria-label="Watch Anton Arensky – Klaviertrio op. 32, 3. Satz (Norea Trio) on YouTube"><img src="img/yt_b0Q1xkTdsPY.jpg" alt="Still from Anton Arensky – Klaviertrio op. 32, 3. Satz (Norea Trio)" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+      <div class="txt">
+        <time class="date" datetime="2022-09">September 2022</time>
+        <h3>Norea Trio – Arensky</h3>
+        <p>Anton Arensky, Piano Trio in D minor, op. 32, 3rd movement.</p>
+        <p class="role">Video Production</p>
+        <span class="tag">Recording</span><span class="tag">Chamber music</span>
+      </div>
+      <div class="more"><a href="https://www.youtube.com/watch?v=b0Q1xkTdsPY">Watch on YouTube</a></div>
+    </article>
+    <article data-type="recording" class="proj">
+      <a class="art vid" href="https://www.youtube.com/watch?v=2LYM_0BbWvk" aria-label="Watch Robert Schneider – Jauchzet dem Herren, alle Welt (ensemble cantissimo) on YouTube"><img src="img/yt_2LYM_0BbWvk.jpg" alt="Still from Robert Schneider – Jauchzet dem Herren, alle Welt (ensemble cantissimo)" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+      <div class="txt">
+        <time class="date" datetime="2022-03">March 2022</time>
+        <h3>ensemble cantissimo – Jauchzet dem Herren</h3>
+        <p class="role">Video Production</p>
+        <p>Robert Schneider, “Jauchzet dem Herren, alle Welt”, from the Schwanengesang project.</p>
+        <span class="tag">Recording</span><span class="tag">Vocal ensemble</span>
+      </div>
+      <div class="more"><a href="https://www.youtube.com/watch?v=2LYM_0BbWvk">Watch on YouTube</a></div>
+    </article>
+    <article data-type="recording" class="proj">
+      <a class="art vid" href="https://www.youtube.com/watch?v=pG5mxOUKKVY" aria-label="Watch CYBIOTIC – Futureproof (Official Video) on YouTube"><img src="img/yt_pG5mxOUKKVY.jpg" alt="Still from CYBIOTIC – Futureproof (Official Video)" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+      <div class="txt">
+        <time class="date" datetime="2021-09">September 2021</time>
+        <h3>CYBIOTIC – Futureproof</h3>
+        <p>Official music video.</p>
+        <p class="role">Video Production</p>
+        <span class="tag">Recording</span><span class="tag">Music video</span>
+      </div>
+      <div class="more"><a href="https://www.youtube.com/watch?v=pG5mxOUKKVY">Watch on YouTube</a></div>
+    </article>
+    <article data-type="recording" class="proj">
+      <a class="art vid" href="https://www.youtube.com/watch?v=BGMERiK_r30" aria-label="Watch Okho – Iannis Xenakis on YouTube"><img src="img/yt_BGMERiK_r30.jpg" alt="Still from Okho – Iannis Xenakis" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+      <div class="txt">
+        <time class="date" datetime="2021-08">August 2021</time>
+        <h3>Iannis Xenakis – Okho</h3>
+        <p>Performance of Xenakis’ Okho.</p>
+        <p class="role">Audio Production</p>
+        <span class="tag">Recording</span><span class="tag">Percussion</span>
+      </div>
+      <div class="more"><a href="https://www.youtube.com/watch?v=BGMERiK_r30">Watch on YouTube</a></div>
+    </article>
+    <article data-type="recording" class="proj">
+      <a class="art vid" href="https://www.youtube.com/watch?v=XoPLtqyTbyQ" aria-label="Watch Luca Dällenbach – Drum Impro on YouTube"><img src="img/yt_XoPLtqyTbyQ.jpg" alt="Still from Luca Dällenbach – Drum Impro" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+      <div class="txt">
+        <time class="date" datetime="2021-06-11">June 2021</time>
+        <h3>Luca Dällenbach – Drum Impro</h3>
+        <p>Drum improvisation.</p>
+        <p class="role">Audio/Video Production</p>
+        <span class="tag">Recording</span><span class="tag">Drums</span>
+      </div>
+      <div class="more"><a href="https://www.youtube.com/watch?v=XoPLtqyTbyQ">Watch on YouTube</a></div>
+    </article>
+    <article data-type="recording" class="proj">
+      <a class="art vid" href="https://www.youtube.com/watch?v=IZH4drVG-Xg" aria-label="Watch Nubia Livesession – ZHdK Organ Room on YouTube"><img src="img/yt_IZH4drVG-Xg.jpg" alt="Still from Nubia Livesession – ZHdK Organ Room" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+      <div class="txt">
+        <time class="date" datetime="2021-06-04">June 2021</time>
+        <h3>Nubia – Live Session</h3>
+        <p>Live session in the ZHdK organ room.</p>
+        <p class="role">Video Production</p>
+        <span class="tag">Recording</span><span class="tag">Live session</span>
+      </div>
+      <div class="more"><a href="https://www.youtube.com/watch?v=IZH4drVG-Xg">Watch on YouTube</a></div>
+    </article>
+    <article data-type="recording" class="proj">
+      <a class="art vid" href="https://www.youtube.com/watch?v=7WzodcN9q74" aria-label="Watch Anna Smith – Time on YouTube"><img src="img/yt_7WzodcN9q74.jpg" alt="Still from Anna Smith – Time" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+      <div class="txt">
+        <time class="date" datetime="2021-02">February 2021</time>
+        <h3>Anna Smith – Time</h3>
+        <p>Orchestration by Cédric Joel Ziegler.</p>
+        <p class="role">Camera Operator</p>
+        <span class="tag">Recording</span><span class="tag">Video</span>
+      </div>
+      <div class="more"><a href="https://www.youtube.com/watch?v=7WzodcN9q74">Watch on YouTube</a></div>
+    </article>
+    <!-- Hidden for now: remove class "off" to show it again -->
+    <article data-type="apps" class="proj off">
+      <div class="art dm"><img src="dropmerge/icon.png" alt="Drop &amp; Merge app icon" width="144" height="144"></div>
+      <div class="txt">
+        <h3>Drop &amp; Merge</h3>
+        <p>Drop numbered tiles, merge equal neighbours and build chains for bigger scores.</p>
+        <span class="tag">Game</span><span class="tag">iPhone</span>
+      </div>
+      <div class="more"><a href="dropmerge/support.html">Support</a><a href="dropmerge/privacy.html">Privacy Policy</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="contact" class="wrap contact">
+  <h2>Contact</h2>
+  <p>Questions, feedback or ideas:</p>
+  <a class="mail" href="mailto:dominic.barmet@gmx.ch">dominic.barmet@gmx.ch</a>
+</section>
+
+<script>
+  const btns = document.querySelectorAll(".filters button");
+  const cards = document.querySelectorAll(".work .proj:not(.off)");
+  btns.forEach(b => b.addEventListener("click", () => {
+    const f = b.dataset.filter;
+    btns.forEach(x => x.setAttribute("aria-pressed", x === b));
+    cards.forEach(c => c.hidden = f !== "all" && c.dataset.type !== f);
+  }));
+</script>
+
+<footer class="wrap">© 2026 Dominic Barmet</footer>
+
+</body>
+</html>

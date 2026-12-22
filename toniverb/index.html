@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToniVerb</title>
+<meta name="description" content="ToniVerb is a convolution reverb plugin (AU, VST3, standalone) with impulse responses measured in six rooms, three distances, three microphone setups and four source angles.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1e24;--panel:#252932;--ink:#eceae4;--dim:#a3a7b0;--gold:#e2a83e;--line:#343944}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(20px,4vw)}
+nav{position:sticky;top:0;z-index:5;background:rgba(27,30,36,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
+nav b{color:var(--gold);font-size:20px;font-weight:700;margin-right:auto}
+nav a{white-space:nowrap}
+nav .home{color:var(--ink)}nav .home::after{content:"/";color:var(--dim);margin-left:16px}
+nav b{margin-left:-8px}
+@media(max-width:640px){nav .sec{display:none}}
+nav a{color:var(--dim);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink)}
+.hero{position:relative;padding:72px 0 0;background:linear-gradient(#0000,var(--bg) 90%),url(img/hero_ks3.jpg) center 55%/cover}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.05;margin:0 0 16px;color:var(--gold);font-weight:700}
+.hero p{max-width:620px;font-size:19px;color:var(--ink);margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--gold);color:#1b1e24;font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.shot{border-radius:12px;box-shadow:0 30px 80px #000a;border:1px solid var(--line)}
+section{padding:80px 0 0}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:0 0 12px}
+.lead{color:var(--dim);max-width:640px;margin:0 0 32px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.gallery figure{margin:0}
+figcaption{color:var(--dim);font-size:15px;margin-top:10px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.room{position:relative;border-radius:10px;overflow:hidden;background:var(--panel)}
+.room img{width:100%;aspect-ratio:1760/336;object-fit:cover;filter:brightness(.8)}
+.room div{padding:12px 16px 14px}
+.room h3{margin:0;font-size:18px}
+.room p{margin:2px 0 0;color:var(--dim);font-size:15px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 32px;padding:0;margin:0;list-style:none}
+.feat li{border-top:1px solid var(--line);padding-top:12px}
+.feat b{display:block}
+.feat span{color:var(--dim);font-size:15px}
+.dl{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,4vw,40px)}
+.dl .btns{margin:0 0 16px}
+.dl h3{margin:24px 0 12px;font-size:18px}.dl h3 span{color:var(--dim);font-weight:400;font-size:15px;margin-left:8px}
+.dl p{color:var(--dim);font-size:15px;margin:4px 0}
+.dl .count{margin-top:16px;color:var(--ink)}
+.dl .support{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between}
+.dl .support p{margin:0;max-width:460px;color:var(--ink)}.count b{color:var(--gold);font-size:20px}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--dim);font-size:15px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="home" href="../">Dominic Barmet</a>
+  <b>ToniVerb</b>
+  <a class="sec" href="#rooms">Rooms</a>
+  <a class="sec" href="#download">Download</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>ToniVerb</h1>
+  <p>A convolution reverb built from real measurements: six rooms, each recorded at three distances, with three microphone setups and four source angles.</p>
+  <div class="btns">
+    <a class="btn" href="#download">Download for macOS</a>
+    <a class="btn alt" href="#rooms">See the rooms</a>
+  </div>
+  <img class="shot" src="img/ui_room2.jpg" alt="ToniVerb plugin window with Konzertsaal 3 selected" width="1760" height="1200">
+</div></header>
+
+<section id="screens"><div class="wrap">
+  <ul class="feat" style="margin-top:48px">
+    <li><b>Source rotation</b><span>Turn the source continuously through 360°, blending the four measured angles.</span></li>
+    <li><b>Three microphone setups</b><span>AB with dpa 4006A, XY with Schoeps MK4, MS with Schoeps MK4 + Royer R-121.</span></li>
+    <li><b>IR start and end crop</b><span>Line up or remove the direct sound, shorten the tail.</span></li>
+    <li><b>Filter</b><span>Low and high cut up to 48 dB/oct and three notch bands, over a live spectrum.</span></li>
+  </ul>
+</div></section>
+
+<section id="rooms"><div class="wrap">
+  <h2>Six rooms</h2>
+  <p class="lead">Measured with sine sweeps in spring 2022 and stored as 183 lossless impulse responses.</p>
+  <div class="rooms" id="roomList"></div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <div class="dl">
+    <h2>Download</h2>
+    <p>Version 1.0.3 · macOS 11 or later · AU, VST3 and standalone app · signed and notarized by Apple</p>
+    <h3>Apple Silicon <span>M1 or newer</span></h3>
+    <div class="btns">
+      <a class="btn" id="pkg" href="#">Installer (.pkg, 158 MB)</a>
+      <a class="btn alt" id="zip" href="#">Plugins only (.zip, 158 MB)</a>
+    </div>
+    <h3>Intel</h3>
+    <div class="btns">
+      <a class="btn" id="pkgIntel" href="#">Installer (.pkg, 160 MB)</a>
+      <a class="btn alt" id="zipIntel" href="#">Plugins only (.zip, 160 MB)</a>
+    </div>
+    <p>Not sure which one? Open the Apple menu and choose About This Mac: it shows either an Apple chip or an Intel processor.</p>
+    <p>The installer puts the AU and VST3 into /Library/Audio/Plug-Ins and the app into /Applications. Each part can be deselected.</p>
+    <p class="count" id="count" hidden></p>
+    <div class="support">
+      <p>ToniVerb is free. If you like it, you can support its development with a coffee.</p>
+      <div class="kofi">
+        <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#e2a83e', 'B7O32CUC9J');kofiwidget2.draw();</script>
+        <noscript><a class="btn alt" href="https://ko-fi.com/dominicbarmet">Support me on Ko-fi</a></noscript>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><a href="../">More apps by Dominic Barmet</a> · © 2026 Dominic Barmet</div></footer>
+
+<script>
+{
+  // Download links: files attached to the GitHub Release (set the repository once here)
+  const repo = "dominicbarmet/dominicbarmet.github.io";
+  const version = "1.0.3";
+  const base = `https://github.com/${repo}/releases/download/toniverb-v${version}/`;
+  document.getElementById("pkg").href = base + `ToniVerb-${version}.pkg`;
+  document.getElementById("zip").href = base + `ToniVerb-${version}-macOS.zip`;
+  document.getElementById("pkgIntel").href = base + `ToniVerb-${version}-Intel.pkg`;
+  document.getElementById("zipIntel").href = base + `ToniVerb-${version}-Intel-macOS.zip`;
+
+  // Download counter: sum of GitHub's download counts over all ToniVerb releases (tags "toniverb-v…").
+  // Public API, no key; it allows 60 requests per hour per visitor, and the line stays hidden if it fails.
+  fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`)
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(list => {
+      const total = list.filter(r => r.tag_name.startsWith("toniverb-v"))
+        .flatMap(r => r.assets).reduce((n, a) => n + a.download_count, 0);
+      if (total < 1) return;
+      const el = document.getElementById("count");
+      el.innerHTML = `<b>${total.toLocaleString("en-US")}</b> download${total === 1 ? "" : "s"} so far`;
+      el.hidden = false;
+    })
+    .catch(() => {});
+
+  const rooms = [
+    ["Kaskadenhalle", "photo_kaskadenhalle.jpg", "Reverb time about 2.2 s · 2.1 / 4.7 / 8.3 m"],
+    ["Konzertsaal 2", "photo_ks2.jpg", "Reverb time about 1.4 s · 2.3 / 4.0 / 6.6 m"],
+    ["Konzertsaal 3", "photo_ks3.jpg", "Reverb time about 2.1 s · 4.0 / 8.3 / 11.9 m"],
+    ["Turm", "photo_turm.jpg", "Reverb time about 4.2 s · 1.8 / 3.2 / 5.1 m"],
+    ["Aufnahmeraum A", "photo_aufnahmeraum_a.jpg", "Reverb time about 0.6 s · one position, 2.3 m"],
+    ["Radiostudio Brunnenhof", "photo_brunnenhof.jpg", "Reverb time about 1.7 s · 4 / 8 / 11.5 m"]
+  ];
+  document.getElementById("roomList").innerHTML = rooms.map(([n, img, d]) =>
+    `<article class="room"><img src="img/${img}" alt="${n}" loading="lazy"><div><h3>${n}</h3><p>${d}</p></div></article>`).join("");
+}
+</script>
+</body>
+</html>
